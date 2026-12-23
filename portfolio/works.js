@@ -1,65 +1,136 @@
-const $=s=>document.querySelector(s)
-const rack=$('#rack'),deck=$('#deck'),mode=$('#mode'),list=$('#list'),gallery=$('#gallery')
-const slides=[...deck.children],N=slides.length
-const titles=['루메 성형외과','AFTER SIX English','STILL FORM','POMME','온다안과','스트라타']
-const captions=['진료 화보를 돌려 보고, 층별 공간을 둘러보세요.','퇴근 후 영어회화 수업을 듣고 시간표를 골라 보세요.','정원을 보며 필라테스 호흡을 따라 해 보세요.','네일 컬러를 넘겨 보고 마음에 드는 디자인을 저장하세요.','렌즈의 초점을 맞추고 진료 예약을 체험해 보세요.','ESG 준비 상태를 점검하고 상담 요청서를 만들어 보세요.']
-const idx=n=>'0'+(n+1),mod=n=>(n+N)%N
-let active=0,drag=null,block=false
-const buttons=slides.map((el,i)=>{
- const b=document.createElement('button')
- b.ariaLabel=el.ariaLabel+' 보기'
- b.onclick=()=>go(i)
- $('#dots').append(b)
- const row=document.createElement('a')
- row.href=el.href
- row.innerHTML='<span>'+idx(i)+'</span><img alt="" src="'+el.querySelector('img').src+'"><h2>'+titles[i]+'</h2><p>'+captions[i]+'</p>' + $('#open svg').outerHTML
- list.append(row)
- el.ondragstart=e=>e.preventDefault()
- el.onclick=e=>{if(block||i!==active)e.preventDefault();if(!block&&i!==active)go(i);block=false}
- return b
+const $=selector=>document.querySelector(selector)
+const projects=[...document.querySelectorAll('.project')], dialog=$('dialog'), stage=$('#stage')
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+const clock=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Seoul',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'})
+function tick(){ $('time').textContent=clock.format(new Date()) }
+tick();setInterval(tick,1000)
+function view(list){
+ document.body.classList.toggle('islist',list)
+ $('#list').setAttribute('aria-pressed',String(list))
+ $('#grid').setAttribute('aria-pressed',String(!list))
+ if(!reduced.matches) projects.forEach((a,i)=>a.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:420,delay:i*38,fill:'backwards',easing:'ease-out'}))
+}
+$('#grid').onclick=()=>view(false)
+$('#list').onclick=()=>view(true)
+const cursor=$('.cursor')
+let current=0
+function compact(small){
+ stage.classList.toggle('compact',small)
+ $('#wide').setAttribute('aria-pressed',String(!small))
+ $('#phone').setAttribute('aria-pressed',String(small))
+}
+function openSite(i){
+ current=(i+projects.length)%projects.length
+ const a=projects[current], name=a.querySelector('h2').textContent
+ cursor.classList.remove('on')
+ $('#external').href=a.href
+ $('#title').textContent=name
+ const frame=document.createElement('iframe')
+ frame.title=name+' 사이트'
+ stage.classList.add('loading')
+ const done=()=>{if(stage.firstElementChild===frame) stage.classList.remove('loading')}
+ frame.addEventListener('load',done,{once:true})
+ setTimeout(done,4000)
+ frame.src=a.href
+ stage.replaceChildren(frame)
+ if(!dialog.open) dialog.showModal()
+ history.replaceState(null,'','#'+a.dataset.slug)
+}
+function clearPreview(){
+ stage.replaceChildren()
+ history.replaceState(null,'',location.pathname+location.search)
+ compact(false)
+}
+dialog.onclose=clearPreview
+$('.close').onclick=()=>dialog.close()
+$('.next').onclick=()=>openSite(current+1)
+$('#phone').onclick=()=>compact(true)
+$('#wide').onclick=()=>compact(false)
+const narrow=matchMedia('(max-width:840px)')
+narrow.onchange=()=>{if(narrow.matches)compact(false)}
+const fine=matchMedia('(hover:hover) and (pointer:fine)')
+function setPointer(){document.body.classList.toggle('motion',fine.matches&&!reduced.matches)}
+setPointer();fine.onchange=setPointer
+projects.forEach((a,i)=>{
+ a.onclick=e=>{
+  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||!dialog.showModal)return
+  e.preventDefault()
+  openSite(i)
+ }
+ const pic=a.querySelector('.visual')
+ pic.onpointermove=e=>{
+  if(!document.body.classList.contains('motion')||e.pointerType==='touch')return
+  cursor.style.setProperty('--cx',e.clientX-55+'px')
+  cursor.style.setProperty('--cy',e.clientY-55+'px')
+  cursor.classList.add('on')
+ }
+ pic.onpointerleave=()=>cursor.classList.remove('on')
 })
-function go(i){
- active=mod(i)
- slides.forEach((el,k)=>{
-  el.dataset.pos=mod(k-active+2)-2
-  el.tabIndex=k===active?0:-1
-  buttons[k].setAttribute('aria-current',k===active)
- })
- $('#intro h2').textContent=titles[active];$('#intro p').textContent=captions[active]
- $('#open').href=slides[active].href;$('#num').textContent=idx(active)
- history.replaceState(null,'','#'+slides[active].getAttribute('href').split('/')[0])
+const deep=projects.findIndex(a=>a.dataset.slug===location.hash.slice(1))
+if(deep!==-1&&dialog.showModal)openSite(deep)
+if(!reduced.matches&&'IntersectionObserver' in window){
+ const reveal=new IntersectionObserver(entries=>entries.forEach(entry=>{
+  if(!entry.isIntersecting)return
+  reveal.unobserve(entry.target)
+  if(entry.boundingClientRect.top>window.innerHeight*.7){
+   const img=entry.target.querySelector('.visual')
+   img.animate([{clipPath:'inset(12% 0 0 0)',transform:'translateY(28px)'},{clipPath:'inset(0 0 0 0)',transform:'none'}],{duration:860,easing:'cubic-bezier(.2,.7,.14,1)'})
+  }
+ }))
+ projects.forEach(a=>reveal.observe(a))
 }
-$('#next').onclick=()=>go(active+1)
-$('#prev').onclick=()=>go(active-1)
-document.addEventListener('keydown',e=>{
- if(!list.hidden&&e.key==='Escape')mode.click()
- if(gallery.hidden||e.altKey||e.metaKey)return
- if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();go(active+(e.key==='ArrowRight'?1:-1))}
-})
-mode.onclick=()=>{
- gallery.hidden=!gallery.hidden;list.hidden=!gallery.hidden
- mode.setAttribute('aria-expanded',gallery.hidden)
- mode.querySelector('span').textContent=gallery.hidden?'표지 보기':'전체 보기'
- mode.querySelector('path').setAttribute('d',gallery.hidden?'M2 3h18v14H2zM7 3v14M15 3v14':'M0 4h3m3 0h16M0 10h3m3 0h16M0 16h3m3 0h16')
+// A ribbed blue loop drawn from a single continuous curve.
+const canvas=$('canvas'),ctx=canvas.getContext('2d'),pi=Math.PI
+let phase=0,stamp=0,visible=true,anim=0,w,h,turn=0,aim=0
+function draw(){
+ const r=Math.min(w/6.75,h/4.6)
+ ctx.clearRect(0,0,w,h)
+ const points=[]
+ for(let k=0;k<156;k++){
+  const t=2*pi*k/156+phase*.1
+  const x=2.26*Math.cos(t),y=1.04*Math.sin(2*t+.55*Math.sin(phase)),z=1.1*Math.sin(t)
+  const tilt=-.26+.08*Math.sin(phase)+turn
+  points.push({x:w/2+r*(x*Math.cos(tilt)-y*Math.sin(tilt)),y:h/2+r*(x*Math.sin(tilt)+y*Math.cos(tilt)),z,k})
+ }
+ const sorted=points.slice().sort((a,b)=>a.z-b.z)
+ for(const p of sorted){
+  const next=points[(p.k+1)%points.length],prev=points[(p.k+points.length-1)%points.length]
+  const dx=next.x-prev.x,dy=next.y-prev.y,dz=(next.z-prev.z)*r
+  const theta=Math.atan2(dy,dx),s=r*(.74+.095*p.z)
+  ctx.save()
+  ctx.translate(p.x,p.y)
+  ctx.rotate(theta)
+  ctx.scale(.13+.87*Math.abs(dz)/Math.hypot(dx,dy,dz),1)
+  const g=ctx.createLinearGradient(0,-s,0,s)
+  const pos=.49+.31*Math.sin(theta+phase*.7)
+  g.addColorStop(0,'#0818b1');g.addColorStop(pos*.66,'#143cff')
+  g.addColorStop(pos,'#7099ff');g.addColorStop(pos+.13,'#123fff')
+  g.addColorStop(1,'#02066f')
+  ctx.fillStyle=g
+  ctx.beginPath();ctx.arc(0,0,s,0,pi*2);ctx.fill()
+  ctx.strokeStyle='rgba(0,0,95,.45)';ctx.lineWidth=.72;ctx.stroke()
+  ctx.restore()
+ }
 }
-rack.onpointerdown=e=>{if(e.button===0){drag={x:e.clientX,y:e.clientY};block=false}}
-rack.onpointermove=e=>{
- if(!drag)return
- const dx=e.clientX-drag.x
- if(Math.abs(dx)<7||Math.abs(e.clientY-drag.y)>Math.abs(dx))return
- block=true;rack.setPointerCapture(e.pointerId)
- slides[active].style.transition='none'
- deck.style.setProperty('--pull',Math.max(-90,Math.min(90,dx*.53))+'px')
- deck.style.setProperty('--tilt',Math.max(-16,Math.min(16,-dx*.1))+'deg')
+function resize(){
+ const d=Math.min(devicePixelRatio,2.5)
+ w=canvas.clientWidth;h=canvas.clientHeight
+ canvas.width=Math.round(w*d);canvas.height=Math.round(h*d)
+ ctx.setTransform(d,0,0,d,0,0);draw()
 }
-rack.onpointerup=rack.onpointercancel=e=>{
- if(!drag)return
- const dx=e.clientX-drag.x
- slides[active].style.removeProperty('transition');deck.removeAttribute('style')
- if(block&&Math.abs(dx)>30&&e.type==='pointerup')go(active-Math.sign(dx))
- drag=null;setTimeout(()=>block=false,90)
+function spin(now){
+ if(!visible||document.hidden||dialog.open||reduced.matches){anim=0;return}
+ if(now-stamp>=40){
+  phase+=Math.min(70,now-stamp)*.00039;stamp=now;turn+=(aim-turn)*.12;draw()
+ }
+ anim=requestAnimationFrame(spin)
 }
-let end=0
-rack.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)<Math.max(6,Math.abs(e.deltaY)))return;e.preventDefault()
-if(Date.now()-end>220)go(active+Math.sign(e.deltaX));end=Date.now()},{passive:false})
-go(Math.max(0,slides.findIndex(a=>a.getAttribute('href')===location.hash.slice(1)+'/')))
+function restart(){if(!anim)anim=requestAnimationFrame(spin)}
+canvas.onpointermove=e=>{aim=(e.offsetX/w-.5)*.9}
+canvas.onpointerleave=()=>{aim=0}
+window.addEventListener('resize',resize)
+document.addEventListener('visibilitychange',restart)
+dialog.addEventListener('close',restart)
+reduced.onchange=()=>{setPointer();restart()}
+if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{visible=e.isIntersecting;restart()}).observe(canvas)
+resize();restart()
