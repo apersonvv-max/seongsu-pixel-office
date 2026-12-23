@@ -1,9 +1,6 @@
 const $=selector=>document.querySelector(selector)
 const projects=[...document.querySelectorAll('.project')], dialog=$('dialog'), stage=$('#stage')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
-const clock=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Seoul',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'})
-function tick(){ $('time').textContent=clock.format(new Date()) }
-tick();setInterval(tick,1000)
 function view(list){
  document.body.classList.toggle('islist',list)
  $('#list').setAttribute('aria-pressed',String(list))
@@ -21,6 +18,7 @@ function compact(small){
 }
 function openSite(i){
  current=(i+projects.length)%projects.length
+ if(!document.body.classList.contains("index")) select(current)
  const a=projects[current], name=a.querySelector('h2').textContent
  cursor.classList.remove('on')
  $('#external').href=a.href
@@ -41,7 +39,7 @@ function clearPreview(){
  history.replaceState(null,'',location.pathname+location.search)
  compact(false)
 }
-dialog.onclose=clearPreview
+dialog.onclose=()=>{clearPreview();window.restartArt?.()}
 $('.close').onclick=()=>dialog.close()
 $('.next').onclick=()=>openSite(current+1)
 $('#phone').onclick=()=>compact(true)
@@ -66,71 +64,64 @@ projects.forEach((a,i)=>{
  }
  pic.onpointerleave=()=>cursor.classList.remove('on')
 })
+
+const reel=[...document.querySelectorAll('.reel button')],walls=[...document.querySelectorAll('#walls img')]
+let active=0, touch=null, lastWheel=-1000
+function select(index){
+ const next=(index+projects.length)%projects.length
+ if(next===active)return
+ active=next
+ document.body.dataset.work=String(active)
+ reel.forEach((el,i)=>{el.setAttribute('aria-pressed',String(i===active));walls[i].classList.toggle('live',active===i)})
+ const d=reel[active].dataset
+ $('h1').textContent=d.label
+ $('.copy b').textContent=d.cat
+ $('.copy span').textContent=d.desc
+ $('#open').href=projects[active].href
+ $('#count').textContent='0'+(active+1)
+ window.changeArt?.(active)
+ if(!reduced.matches){
+  const ease={duration:760,easing:'cubic-bezier(.18,.78,.15,1)'}
+  $('.copy h1').animate([{transform:'translateY(32px)',clipPath:'inset(0 0 100% 0)',opacity:0},{transform:'none',clipPath:'inset(-20%)',opacity:1}],ease)
+  $('.copy p').animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],ease)
+  $('#art').animate([{opacity:0,transform:'scale(.66) rotate(-16deg)'},{opacity:1,transform:'scale(1) rotate(0)'}],ease)
+ }
+}
+function archive(on){
+ document.body.classList.toggle('index',on)
+ $('#all').setAttribute('aria-expanded',String(on))
+ $('#all span').textContent=on?'돌아가기':'전체 작업'
+ $('#show').hidden=on;$('#archive').hidden=!on
+ if(!on)window.restartArt?.()
+ window.scrollTo(0,0)
+}
+$('#all').onclick=()=>archive($('#archive').hidden)
+$('#prev').onclick=()=>select(active-1)
+$('#forward').onclick=()=>select(active+1)
+reel.forEach((b,i)=>b.onclick=()=>select(i))
+$('#open').onclick=e=>{
+ if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||!dialog.showModal)return
+ e.preventDefault();openSite(active)
+}
+$('#show').addEventListener('wheel',e=>{
+ if(e.ctrlKey||dialog.open)return
+ const delta=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY
+ if(Math.abs(delta)<18||performance.now()-lastWheel<780)return
+ lastWheel=performance.now()
+ select(active+Math.sign(delta))
+},{passive:true})
+$('#show').addEventListener('touchstart',e=>{touch=e.target.closest('canvas')?null:e.touches[0]},{passive:true})
+$('#show').addEventListener('touchend',e=>{
+ if(!touch)return
+ const dx=touch.clientX-e.changedTouches[0].clientX,dy=touch.clientY-e.changedTouches[0].clientY
+ if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))select(active+Math.sign(dx))
+ touch=null
+},{passive:true})
+document.addEventListener('keydown',e=>{
+ if(dialog.open)return
+ if(!$('#archive').hidden){if(e.key==='Escape')archive(false);return}
+ if(e.target.id==='art')return
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft')select(active+(e.key==='ArrowRight'?1:-1))
+})
 const deep=projects.findIndex(a=>a.dataset.slug===location.hash.slice(1))
 if(deep!==-1&&dialog.showModal)openSite(deep)
-if(!reduced.matches&&'IntersectionObserver' in window){
- const reveal=new IntersectionObserver(entries=>entries.forEach(entry=>{
-  if(!entry.isIntersecting)return
-  reveal.unobserve(entry.target)
-  if(entry.boundingClientRect.top>window.innerHeight*.7){
-   const img=entry.target.querySelector('.visual')
-   img.animate([{clipPath:'inset(12% 0 0 0)',transform:'translateY(28px)'},{clipPath:'inset(0 0 0 0)',transform:'none'}],{duration:860,easing:'cubic-bezier(.2,.7,.14,1)'})
-  }
- }))
- projects.forEach(a=>reveal.observe(a))
-}
-// A ribbed blue loop drawn from a single continuous curve.
-const canvas=$('canvas'),ctx=canvas.getContext('2d'),pi=Math.PI
-let phase=0,stamp=0,visible=true,anim=0,w,h,turn=0,aim=0
-function draw(){
- const r=Math.min(w/6.75,h/4.6)
- ctx.clearRect(0,0,w,h)
- const points=[]
- for(let k=0;k<156;k++){
-  const t=2*pi*k/156+phase*.1
-  const x=2.26*Math.cos(t),y=1.04*Math.sin(2*t+.55*Math.sin(phase)),z=1.1*Math.sin(t)
-  const tilt=-.26+.08*Math.sin(phase)+turn
-  points.push({x:w/2+r*(x*Math.cos(tilt)-y*Math.sin(tilt)),y:h/2+r*(x*Math.sin(tilt)+y*Math.cos(tilt)),z,k})
- }
- const sorted=points.slice().sort((a,b)=>a.z-b.z)
- for(const p of sorted){
-  const next=points[(p.k+1)%points.length],prev=points[(p.k+points.length-1)%points.length]
-  const dx=next.x-prev.x,dy=next.y-prev.y,dz=(next.z-prev.z)*r
-  const theta=Math.atan2(dy,dx),s=r*(.74+.095*p.z)
-  ctx.save()
-  ctx.translate(p.x,p.y)
-  ctx.rotate(theta)
-  ctx.scale(.13+.87*Math.abs(dz)/Math.hypot(dx,dy,dz),1)
-  const g=ctx.createLinearGradient(0,-s,0,s)
-  const pos=.49+.31*Math.sin(theta+phase*.7)
-  g.addColorStop(0,'#0818b1');g.addColorStop(pos*.66,'#143cff')
-  g.addColorStop(pos,'#7099ff');g.addColorStop(pos+.13,'#123fff')
-  g.addColorStop(1,'#02066f')
-  ctx.fillStyle=g
-  ctx.beginPath();ctx.arc(0,0,s,0,pi*2);ctx.fill()
-  ctx.strokeStyle='rgba(0,0,95,.45)';ctx.lineWidth=.72;ctx.stroke()
-  ctx.restore()
- }
-}
-function resize(){
- const d=Math.min(devicePixelRatio,2.5)
- w=canvas.clientWidth;h=canvas.clientHeight
- canvas.width=Math.round(w*d);canvas.height=Math.round(h*d)
- ctx.setTransform(d,0,0,d,0,0);draw()
-}
-function spin(now){
- if(!visible||document.hidden||dialog.open||reduced.matches){anim=0;return}
- if(now-stamp>=40){
-  phase+=Math.min(70,now-stamp)*.00039;stamp=now;turn+=(aim-turn)*.12;draw()
- }
- anim=requestAnimationFrame(spin)
-}
-function restart(){if(!anim)anim=requestAnimationFrame(spin)}
-canvas.onpointermove=e=>{aim=(e.offsetX/w-.5)*.9}
-canvas.onpointerleave=()=>{aim=0}
-window.addEventListener('resize',resize)
-document.addEventListener('visibilitychange',restart)
-dialog.addEventListener('close',restart)
-reduced.onchange=()=>{setPointer();restart()}
-if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{visible=e.isIntersecting;restart()}).observe(canvas)
-resize();restart()
