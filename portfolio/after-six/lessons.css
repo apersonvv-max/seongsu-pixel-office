@@ -1,0 +1,767 @@
+@font-face{font-family:Caveat;src:url(caveat-regular.woff2) format('woff2');font-weight:400;font-display:swap}
+html:not([data-type=soft]) #sixMoreRoot{display:none}
+.sixMore{letter-spacing:normal;font-synthesis:initial}
+.sixMore :where(h2,h3,button){letter-spacing:normal}
+    .sixMore {
+      --sm-cobalt: #103acc;
+      --sm-yellow: #ffec29;
+      --sm-white: #ffffff;
+      --sm-lavender: #f9f9ff;
+      --sm-periwinkle: #e6e8ff;
+      --sm-ink: #101d41;
+      --sm-ink-soft: #3a4668;
+      --sm-line: #d9dce4;
+      --sm-line-strong: #ccd0e3;
+      --sm-cobalt-line: rgba(255, 255, 255, 0.22);
+      --sm-font-display: DoHyeon, A1, Six, sans-serif;
+      --sm-font-body: Gowun, A1, Six, sans-serif;
+      --sm-font-hand: 'Caveat', cursive;
+
+      font-family: var(--sm-font-body);
+      color: var(--sm-ink);
+      line-height: 1.6;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
+      box-sizing: border-box;
+    }
+
+    .sixMore *,
+    .sixMore *::before,
+    .sixMore *::after {
+      box-sizing: border-box;
+    }
+
+    .sixMore-wrap {
+      width: 100%;
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    /* Shared Display Typography */
+    .sixMore-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--sm-font-hand);
+      font-size: clamp(22px, 2.4vw, 28px);
+      line-height: 1.2;
+      color: var(--sm-cobalt);
+      margin: 0 0 10px;
+    }
+
+    .sixMore-heading {
+      font-family: var(--sm-font-display);
+      font-weight: 400;
+      font-size: clamp(36px, 5.4vw, 72px);
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+      margin: 0;
+      color: var(--sm-ink);
+    }
+
+    .sixMore-sub {
+      font-size: clamp(15px, 1.3vw, 18px);
+      line-height: 1.65;
+      color: var(--sm-ink-soft);
+      margin: 18px 0 0;
+      max-width: 620px;
+    }
+
+    .sixMore-headRow {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 52px;
+      flex-wrap: wrap;
+    }
+
+    .sixMore-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 50px;
+      background: var(--sm-yellow);
+      color: var(--sm-ink);
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .sixMore-badge--outline {
+      background: transparent;
+      border: 1px solid var(--sm-line-strong);
+      color: var(--sm-ink);
+    }
+
+    /* Reveal animation (progressive enhancement) */
+    .sixMore-reveal {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.55s ease-out, transform 0.55s ease-out;
+    }
+
+    .sixMore.sixMore--js .sixMore-reveal:not(.is-visible) {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    /* =========================================================
+       SECTION 1: 4가지 직장인 상황별 표현 보드 (White Ground)
+       ========================================================= */
+    .sixMore-sec--situations {
+      background: var(--sm-white);
+      padding: 104px 0;
+    }
+
+    .sixMore-sitGrid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+    }
+
+    .sixMore-sitCard {
+      background: var(--sm-periwinkle);
+      border-radius: 20px;
+      padding: 34px 32px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      border: 1px solid transparent;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .sixMore-sitCard:hover {
+      border-color: var(--sm-cobalt);
+    }
+
+    .sixMore-sitTop {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .sixMore-sitTag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--sm-font-display);
+      font-size: 15px;
+      letter-spacing: 0.04em;
+      color: var(--sm-cobalt);
+      background: var(--sm-white);
+      padding: 6px 14px;
+      border-radius: 50px;
+    }
+
+    .sixMore-sitNum {
+      font-family: var(--sm-font-display);
+      font-size: 28px;
+      line-height: 1;
+      color: rgba(16, 29, 65, 0.24);
+    }
+
+    .sixMore-sitTitle {
+      font-family: var(--sm-font-display);
+      font-weight: 400;
+      font-size: clamp(22px, 2.2vw, 30px);
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      color: var(--sm-ink);
+      margin: 14px 0 0;
+    }
+
+    .sixMore-sitCompare {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .sixMore-sitRow {
+      background: var(--sm-white);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: grid;
+      grid-template-columns: 76px minmax(0, 1fr);
+      gap: 12px;
+      align-items: baseline;
+    }
+
+    .sixMore-sitRow--after {
+      background: var(--sm-cobalt);
+      color: var(--sm-white);
+    }
+
+    .sixMore-sitLabel {
+      font-size: 12px;
+      line-height: 1.3;
+      padding: 3px 8px;
+      border-radius: 50px;
+      text-align: center;
+      background: var(--sm-lavender);
+      color: var(--sm-ink-soft);
+      white-space: nowrap;
+    }
+
+    .sixMore-sitRow--after .sixMore-sitLabel {
+      background: var(--sm-yellow);
+      color: var(--sm-ink);
+    }
+
+    .sixMore-sitEn {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    .sixMore-sitRow--before .sixMore-sitEn {
+      color: var(--sm-ink-soft);
+      text-decoration: line-through;
+      text-decoration-color: rgba(16, 29, 65, 0.35);
+    }
+
+    .sixMore-sitRow--after .sixMore-sitEn {
+      color: var(--sm-white);
+    }
+
+    .sixMore-sitFoot {
+      border-top: 1px solid var(--sm-line-strong);
+      padding-top: 16px;
+    }
+
+    .sixMore-tipBtn {
+      width: 100%;
+      min-height: 44px;
+      background: transparent;
+      border: 0;
+      padding: 6px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--sm-font-body);
+      font-size: 14px;
+      color: var(--sm-ink);
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .sixMore-tipBtn:focus-visible {
+      outline: 2px solid var(--sm-cobalt);
+      outline-offset: 4px;
+      border-radius: 8px;
+    }
+
+    .sixMore-tipIcon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--sm-white);
+      color: var(--sm-cobalt);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .sixMore-tipBtn[aria-expanded="true"] .sixMore-tipIcon {
+      transform: rotate(45deg);
+      background: var(--sm-yellow);
+      color: var(--sm-ink);
+    }
+
+    .sixMore-tipPanel {
+      margin-top: 10px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--sm-white);
+      border-left: 4px solid var(--sm-yellow);
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--sm-ink);
+    }
+
+    .sixMore-tipPanel[hidden] {
+      display: none;
+    }
+
+    /* =========================================================
+       SECTION 2: 둘씩 짝지어 말하는 실전 대화 & 피드백 (Lavender Grid)
+       ========================================================= */
+    .sixMore-sec--pairflow {
+      background-color: var(--sm-lavender);
+      background-image:
+        linear-gradient(to right, var(--sm-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--sm-line) 1px, transparent 1px);
+      background-size: 125px 125px;
+      padding: 104px 0;
+    }
+
+    .sixMore-tabList {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+
+    .sixMore-tab {
+      min-height: 44px;
+      padding: 10px 22px;
+      border-radius: 50px;
+      border: 1px solid var(--sm-line-strong);
+      background: var(--sm-white);
+      color: var(--sm-ink);
+      font-family: var(--sm-font-body);
+      font-size: 15px;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+    }
+
+    .sixMore-tab:hover {
+      border-color: var(--sm-cobalt);
+    }
+
+    .sixMore-tab:active {
+      transform: scale(0.97);
+    }
+
+    .sixMore-tab[aria-selected="true"] {
+      background: var(--sm-cobalt);
+      border-color: var(--sm-cobalt);
+      color: var(--sm-white);
+    }
+
+    .sixMore-tab:focus-visible {
+      outline: 2px solid var(--sm-cobalt);
+      outline-offset: 3px;
+    }
+
+    .sixMore-pairBoard {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .sixMore-pairBoard[hidden] {
+      display: none;
+    }
+
+    .sixMore-dialogueCard {
+      background: var(--sm-white);
+      border: 2px solid var(--sm-line-strong);
+      border-radius: 20px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .sixMore-dialogueHead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--sm-line);
+      flex-wrap: wrap;
+    }
+
+    .sixMore-dialogueMeta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--sm-ink-soft);
+    }
+
+    .sixMore-dialogueMeta strong {
+      color: var(--sm-ink);
+      font-weight: 400;
+      font-family: var(--sm-font-display);
+      font-size: 16px;
+    }
+
+    .sixMore-turns {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .sixMore-turn {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+
+    .sixMore-speaker {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--sm-font-display);
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .sixMore-speaker--a {
+      background: var(--sm-periwinkle);
+      color: var(--sm-cobalt);
+    }
+
+    .sixMore-speaker--b {
+      background: var(--sm-yellow);
+      color: var(--sm-ink);
+    }
+
+    .sixMore-bubble {
+      background: var(--sm-lavender);
+      border-radius: 16px;
+      padding: 16px 18px;
+    }
+
+    .sixMore-turn--b .sixMore-bubble {
+      background: var(--sm-periwinkle);
+    }
+
+    .sixMore-bubbleEn {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.5;
+      color: var(--sm-ink);
+    }
+
+    .sixMore-bubbleKo {
+      margin: 6px 0 0;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--sm-ink-soft);
+    }
+
+    .sixMore-hl {
+      background: var(--sm-yellow);
+      color: var(--sm-ink);
+      padding: 1px 6px;
+      border-radius: 6px;
+    }
+
+    .sixMore-feedbackCard {
+      background: var(--sm-cobalt);
+      color: var(--sm-white);
+      border-radius: 20px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .sixMore-fbHand {
+      font-family: var(--sm-font-hand);
+      font-size: 26px;
+      line-height: 1.2;
+      color: var(--sm-yellow);
+      margin: 0 0 8px;
+    }
+
+    .sixMore-fbTitle {
+      font-family: var(--sm-font-display);
+      font-weight: 400;
+      font-size: clamp(24px, 2.2vw, 32px);
+      line-height: 1.2;
+      margin: 0;
+      color: var(--sm-white);
+    }
+
+    .sixMore-fbList {
+      list-style: none;
+      margin: 20px 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .sixMore-fbItem {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid var(--sm-cobalt-line);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--sm-white);
+    }
+
+    .sixMore-fbItem strong {
+      display: block;
+      color: var(--sm-yellow);
+      font-weight: 400;
+      font-family: var(--sm-font-display);
+      font-size: 15px;
+      letter-spacing: 0.02em;
+      margin-bottom: 4px;
+    }
+
+    .sixMore-fbNext {
+      background: var(--sm-yellow);
+      color: var(--sm-ink);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+
+    .sixMore-fbNextLabel {
+      display: block;
+      font-size: 12px;
+      font-family: var(--sm-font-display);
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+      color: var(--sm-cobalt);
+    }
+
+    .sixMore-fbNextText {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--sm-ink);
+    }
+
+    /* =========================================================
+       SECTION 3: 4주 8회 말하기 패턴 플레이북 (Cobalt Ground)
+       ========================================================= */
+    .sixMore-sec--playbook {
+      background: var(--sm-cobalt);
+      color: var(--sm-white);
+      padding: 104px 0;
+    }
+
+    .sixMore-sec--playbook .sixMore-eyebrow {
+      color: var(--sm-yellow);
+    }
+
+    .sixMore-sec--playbook .sixMore-heading {
+      color: var(--sm-white);
+    }
+
+    .sixMore-sec--playbook .sixMore-sub {
+      color: rgba(247, 248, 255, 0.84);
+    }
+
+    .sixMore-weekList {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .sixMore-weekRow {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--sm-cobalt-line);
+      border-radius: 20px;
+      padding: 26px 28px;
+      display: grid;
+      grid-template-columns: 72px 150px minmax(0, 1fr) auto;
+      gap: 22px;
+      align-items: center;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .sixMore-weekRow:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: var(--sm-yellow);
+    }
+
+    .sixMore-weekGraphic {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      background: var(--sm-yellow);
+      color: var(--sm-ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .sixMore-weekNum {
+      font-family: var(--sm-font-display);
+      font-size: 26px;
+      line-height: 1.1;
+      color: var(--sm-yellow);
+      margin: 0;
+    }
+
+    .sixMore-weekSess {
+      display: block;
+      font-size: 13px;
+      color: rgba(247, 248, 255, 0.75);
+      margin-top: 4px;
+    }
+
+    .sixMore-weekBody {
+      min-width: 0;
+    }
+
+    .sixMore-weekTheme {
+      font-family: var(--sm-font-display);
+      font-weight: 400;
+      font-size: clamp(20px, 2vw, 26px);
+      line-height: 1.25;
+      color: var(--sm-white);
+      margin: 0;
+    }
+
+    .sixMore-weekPattern {
+      margin: 6px 0 0;
+      font-size: 16px;
+      line-height: 1.5;
+      color: rgba(247, 248, 255, 0.9);
+    }
+
+    .sixMore-weekPattern code {
+      font-family: var(--sm-font-body);
+      background: rgba(255, 236, 41, 0.16);
+      color: var(--sm-yellow);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .sixMore-weekMission {
+      background: var(--sm-white);
+      color: var(--sm-ink);
+      border-radius: 14px;
+      padding: 12px 16px;
+      max-width: 280px;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .sixMore-weekMission strong {
+      display: block;
+      font-family: var(--sm-font-display);
+      font-weight: 400;
+      font-size: 13px;
+      color: var(--sm-cobalt);
+      margin-bottom: 3px;
+    }
+
+    /* =========================================================
+       Responsive Rules (Tablet & Mobile)
+       ========================================================= */
+    @media (max-width: 1024px) {
+      .sixMore-pairBoard {
+        grid-template-columns: 1fr;
+      }
+
+      .sixMore-weekRow {
+        grid-template-columns: 60px minmax(0, 1fr);
+        gap: 16px 18px;
+      }
+
+      .sixMore-weekBody,
+      .sixMore-weekMission {
+        grid-column: 1 / -1;
+        max-width: none;
+      }
+    }
+
+    @media (max-width: 800px) {
+      .sixMore-wrap {
+        padding: 0 20px;
+      }
+
+      .sixMore-sec--situations,
+      .sixMore-sec--pairflow,
+      .sixMore-sec--playbook {
+        padding: 68px 0;
+      }
+
+      .sixMore-headRow {
+        margin-bottom: 32px;
+        gap: 16px;
+      }
+
+      .sixMore-sitGrid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .sixMore-sitCard {
+        padding: 24px 20px 22px;
+        gap: 18px;
+      }
+
+      .sixMore-sitRow {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+
+      .sixMore-sitLabel {
+        width: fit-content;
+      }
+
+      .sixMore-dialogueCard,
+      .sixMore-feedbackCard {
+        padding: 22px 18px;
+      }
+
+      .sixMore-turn {
+        grid-template-columns: 36px minmax(0, 1fr);
+        gap: 10px;
+      }
+
+      .sixMore-speaker {
+        width: 36px;
+        height: 36px;
+        font-size: 15px;
+      }
+
+      .sixMore-bubble {
+        padding: 14px;
+      }
+
+      .sixMore-bubbleEn {
+        font-size: 15px;
+      }
+
+      .sixMore-weekRow {
+        padding: 20px 18px;
+      }
+
+      .sixMore-weekGraphic {
+        width: 52px;
+        height: 52px;
+        border-radius: 12px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .sixMore-reveal,
+      .sixMore-sitCard,
+      .sixMore-tipIcon,
+      .sixMore-tab,
+      .sixMore-weekRow {
+        transition: none !important;
+        transform: none !important;
+        opacity: 1 !important;
+      }
+    }
+.sixMore .sixMore-badge{max-width:100%;white-space:normal}
+.sixMore .sixMore-headRow>div,.sixMore .sixMore-turn>div{min-width:0}
+.sixMore :is(.sixMore-bubbleEn,.sixMore-sitEn,.sixMore-weekPattern){word-break:normal;overflow-wrap:anywhere}
+.sixMore .sixMore-reveal.is-visible{transform:none}
+@media(max-width:380px){.sixMore .sixMore-heading{font-size:clamp(1.75rem,9vw,2.25rem);line-height:1.12}}
+
+html:not([data-type=soft]) .examplesNav{display:none}
+@media(min-width:901px) and (max-width:1190px){
+ [data-type=soft] .topbar nav{gap:1.45vw;margin:0}
+ [data-type=soft] .topbar nav a{white-space:nowrap}
+}

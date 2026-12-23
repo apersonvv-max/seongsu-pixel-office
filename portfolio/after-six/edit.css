@@ -1,0 +1,87 @@
+html[data-variant=g]{--paper:#fffdf4;--ink:#0c2860;--blue:#143bc5;--yellow:#ffeb27;scroll-padding-top:80px}
+[data-variant=g] :is(body,header,.hero){background:var(--paper);color:var(--blue)}
+[data-variant=g] header{border-bottom:1px solid #1738bc30;box-shadow:none}
+[data-variant=g] :is(p,dd,button,.fee){letter-spacing:0;word-break:keep-all;overflow-wrap:anywhere}
+[data-variant=g] .hero{background:var(--paper);padding-block:clamp(52px,6vw,96px)}
+[data-variant=g] .hero:before{opacity:.035}
+[data-variant=g] .hero :is(h1,h1 span,.timetable,.poster){color:var(--blue)}
+[data-variant=g] .hero .intro{font-family:A1,Six,sans-serif;color:#173468;line-height:1.65;font-size:clamp(1rem,1.23vw,1.2rem);margin:28px 0 16px}
+[data-variant=g] .hero .fee{font-size:1rem;font-weight:500;color:#102754;font-variant-numeric:tabular-nums}
+[data-variant=g] .hero .fee b{font-size:1.1em}
+[data-variant=g] .hero .btn{border-radius:4px;background:var(--blue);color:white;font-size:1.0625rem;min-height:56px}
+[data-variant=g] .hero .btn:hover{background:#0c298f}
+[data-variant=g] .hero .timetable{font-size:1rem;text-decoration-color:inherit}
+[data-variant=g] .hero :focus-visible{outline-color:var(--blue)}
+[data-variant=g] .hero .lead{padding:0}
+[data-variant=g] .hero .lead h1{letter-spacing:-.015em;line-height:1.12;font-size:clamp(2.1rem,5.19vw,5.125rem)}
+[data-variant=g] .hero .lead h1 svg{height:.29em;z-index:-1;bottom:0}
+.print .askG>g>path,.print>path:last-child{fill:var(--blue)}
+.print .sayG{fill:var(--paper)}
+.print>path[stroke]{stroke:var(--blue);fill:none}
+.print .sunG{fill:var(--blue)}
+.print .answerG>g>path{stroke:var(--blue);stroke-width:4}
+.print .handG{fill:var(--blue)}
+.print .answerG{filter:drop-shadow(2px 6px 0 var(--blue))}
+.hero .poster{padding:4px 8px}
+.hero .poster .paging,.versions{display:none!important}
+.sampler{display:flex;gap:20px;justify-content:center;align-items:center;margin:20px auto 0;color:var(--blue);font:500 1rem A1,Six,sans-serif}
+.sampler button{display:inline-flex;gap:8px;align-items:center;min-height:44px;font-size:15px}
+.sampler button:first-child{border-right:1px solid #143bc551;padding-right:20px}
+.sampler svg{width:20px;height:20px}
+.sampler .bars{display:flex;align-items:center;height:20px;gap:3px}
+.bars i{width:2px;background:currentColor;height:8px}
+.bars i:nth-child(2n){height:14px}.bars i:nth-child(3){height:20px}
+.talking i{animation:talk .48s ease-in-out infinite alternate}.talking i:nth-child(even){animation-delay:-.3s}
+@keyframes talk{to{transform:scaleY(.3)}}
+[data-variant=g] #class{background:#143bc5;color:white}
+[data-variant=g] .example h2,[data-variant=g] .example>div:first-child p{color:white}
+[data-variant=g] .example h2 span{color:var(--yellow)}
+[data-variant=g] .demo{color:var(--ink);background:var(--paper);padding:clamp(16px,3vw,40px);border-radius:0;border:0;box-shadow:none}
+[data-variant=g] .demo .choices button{color:var(--blue);border-color:#173cc636}
+[data-variant=g] .demo .choices button[aria-pressed=true]{background:var(--blue);color:#fff}
+[data-variant=g] .demo .optionsG button{font-size:1rem;font-family:A1,sans-serif;min-height:48px}
+[data-variant=g] .lesson dl>div{cursor:pointer;transition:background-color .25s;padding-inline:12px}
+[data-variant=g] .lesson dl>div[aria-pressed=true]{background:#fff5a4}
+.clockG svg circle{transition:opacity .35s}
+[data-variant=g] .clockG{border-radius:50%;aspect-ratio:1}
+[data-variant=g] .clockG svg{width:100%}
+#sixMoreRoot :is(.sixMore-eyebrow,.sixMore-badge,.sixMore-sitNum){display:none}
+#sixMoreRoot .sixMore-heading{font:400 clamp(2rem,4vw,3.75rem)/1.2 DoHyeon,A1,sans-serif;letter-spacing:-.02em;text-wrap:balance}
+#sixMoreRoot .sixMore-sitCard{border:none;border-top:2px solid var(--blue);border-radius:0;box-shadow:none;padding-inline:0;background:none}
+#sixMoreRoot .sixMore-sitGrid{gap:40px}
+#sixMoreRoot .sixMore-sub{font-size:1rem;letter-spacing:0;max-width:36em}
+[data-variant=g] .pad :is(h2,h3){text-wrap:balance}
+@media(max-width:740px){
+ [data-variant=g] .hero{padding:24px clamp(20px,6vw,40px) 44px;gap:20px}
+ [data-variant=g] .hero .lead h1{font-size:clamp(2rem,11.6vw,3.75rem)}
+ [data-variant=g] .hero .intro{margin:20px 0 12px;font-size:1rem}
+ [data-variant=g] .hero .fee{font-size:.9375rem}
+ [data-variant=g] .hero .print{height:min(33svh,68vw,318px)}
+ .sampler{margin-top:8px}
+ [data-variant=g] .hero .btn{min-height:52px}
+ [data-variant=g] .hero .actions{margin-top:24px;gap:20px}
+ [data-variant=g] .example{padding-block:76px}
+ [data-variant=g] .example h2{font-size:2.1rem}
+ [data-variant=g] .clockG{width:min(76vw,350px);margin:auto}
+ [data-variant=g] .lesson dl>div{padding-inline:8px}
+}
+@media(max-width:365px){[data-variant=g] .hero .btn{font-size:.94rem}[data-variant=g] .hero .intro{font-size:.94rem}[data-variant=g] .hero .actions{gap:12px}}
+@media(prefers-reduced-motion:reduce){.talking i{animation:none}}
+
+@font-face{font-family:FinalKR;src:url(../hub.woff2);font-display:swap}
+@font-face{font-family:FinalKR;src:url(../hub-b.woff2);font-weight:700;font-display:swap}
+.previewMode,.previewMode *{scrollbar-width:none!important}
+.previewMode *::-webkit-scrollbar{display:none}
+.previewMode *{animation-duration:0s!important;transition:none!important}
+[data-variant=g] .hero .intro,.sampler,[data-variant=g] .demo .optionsG button{font-family:FinalKR,sans-serif}
+[data-variant=g] .clockG{display:grid;place-items:center}
+[data-variant=g] .clockG text:nth-child(2){font-family:FinalKR!important}
+[data-variant=g] #sixMoreRoot .sixMore-heading{font-family:DoHyeon,FinalKR,sans-serif}
+[data-variant=g] .demo .choices button{padding:8px 6px;min-height:44px;letter-spacing:0;font-size:16px}
+[data-variant=g] .demo .choices{gap:8px;justify-content:space-between}
+[data-variant=g] .hero .lead h1 svg{left:0;width:100%}
+[data-variant=g] .example .choices{display:grid;grid-template-columns:repeat(3,1fr)}
+[data-variant=g] .demo .choices button{padding-inline:0}
+[data-variant=g] .demo .choices button[aria-pressed=true]:after{display:none}
+[data-variant=g] .lead h1 span{display:inline-block}
+@media(max-width:740px){[data-variant=g] .hero{padding-bottom:clamp(44px,7svh,84px)}}

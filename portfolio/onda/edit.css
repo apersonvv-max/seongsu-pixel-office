@@ -1,0 +1,69 @@
+html{letter-spacing:0;scroll-padding-top:68px}
+h1,h2{letter-spacing:-.035em;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(56px,6.1vw,108px)}
+.brand{letter-spacing:-.035em}
+header .book,.white,.intro button,#confirm,#visit .book{font-size:1rem;font-weight:400}
+.title .en{font-size:1rem;letter-spacing:.025em;font-weight:400}
+.irisScale{position:absolute;inset:0;height:100%;width:100%;color:#142e5c;opacity:calc(.62 - var(--fade)*.28);transform:rotate(var(--tilt,0deg));transition:color .5s}
+header.dark+main .irisScale{color:white}
+.irisScale .pointer{color:#fff;stroke:currentColor;stroke-width:2}
+header.dark{background:#030b22b8}
+.shade{background:linear-gradient(0deg,#000c2ec7,transparent 50%),radial-gradient(ellipse at 0% 75%,#00143375,transparent 44%)}
+.focus{display:grid;gap:8px;grid-template-columns:1fr auto;align-items:center;width:clamp(200px,20vw,360px);font-variant-numeric:tabular-nums}
+.focus .en{display:none}
+.focus label{grid-area:1/1}.focus output{grid-area:1/2;font-size:14px}
+.focus input{grid-area:2/1/3/3;height:40px;margin:0;background:linear-gradient(90deg,#fff 0 var(--fill),#fff5 var(--fill) 100%) center/100% 2px no-repeat}
+.focus input::-webkit-slider-thumb{width:18px;height:18px;box-shadow:0 0 0 5px #fff3}
+.focus>div:nth-child(4){display:flex;justify-content:space-between;grid-area:3/1/4/3;font-size:14px}
+#care h2{letter-spacing:-.03em}
+.choices button{min-height:44px}
+.choices div button{margin-top:12px}
+.optics svg{position:absolute;inset:0;width:100%;height:100%;color:#173ab0;opacity:.8;transition:opacity .4s}
+.layers svg,.converge svg{color:white}
+.optics:hover svg{opacity:1}
+.optics i{transition:transform .35s ease-out}
+.converge i{backdrop-filter:none}
+.converge{box-shadow:inset 0 -100px 140px #071a4773}
+dialog{border-radius:12px;padding:32px}
+dialog h2{letter-spacing:-.025em}
+.steps button{border-radius:4px;min-height:46px;font-size:15px;flex:1 0 auto}
+.close{width:44px;height:44px;right:8px;top:8px}
+@media(max-width:850px){
+ .title h1{font-size:clamp(44px,6.4svh,68px);line-height:1.18;margin:12px 0 22px}
+ .hero{gap:4vh;padding-bottom:max(20px,env(safe-area-inset-bottom))}
+ .title .en{font-size:14px}
+ .focus{width:100%;grid-template-columns:auto minmax(84px,1fr) 44px;gap:16px;border-top:1px solid #fff5;padding:12px 0 0;font-size:15px}
+ .focus input{grid-area:1/2}.focus output{grid-area:1/3;text-align:right}
+ .focus>div:nth-child(4){display:none}
+ .glass{width:min(92vw,43svh)}
+ .shade{background:linear-gradient(0deg,#030d2bba,transparent 64%)}
+ .hero .white{min-height:48px;padding:12px 24px}
+ header .book{font-size:14px;min-height:44px}
+ .careCopy h2{text-wrap:balance}
+ dialog{padding:28px 20px}
+}
+@media(max-height:700px) and (max-width:850px){.title h1{font-size:40px}.hero{gap:16px}.glass{width:38svh}.title h1{margin:8px 0 16px}}
+@media(max-width:359px){header{padding-inline:16px}header .book{padding-inline:12px}.menu{margin-left:4px}.brand{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.irisScale{transform:none}}
+
+@font-face{font-family:FinalKR;src:url(../hub.woff2);font-display:swap}
+@font-face{font-family:FinalKR;src:url(../hub-b.woff2);font-weight:700;font-display:swap}
+.previewMode,.previewMode *{scrollbar-width:none!important}
+.previewMode *::-webkit-scrollbar{display:none}
+.previewMode *{animation-duration:0s!important;transition:none!important}
+.title .en,.title .white,.focus label{font-family:FinalKR,sans-serif}
+@media(min-width:851px){.glass{width:min(47vw,65svh)}}
+#dates,#types,#slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#types{grid-template-columns:1fr}
+#slots{grid-template-columns:repeat(3,minmax(0,1fr))}
+.steps button{padding:8px 4px;min-height:44px}
+#slots button{letter-spacing:0;font-variant-numeric:tabular-nums}
+@media(min-width:480px){#dates{grid-template-columns:repeat(4,minmax(0,1fr))}#dates button{font-size:14px}#types{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:479px){#types button{text-align:left;padding-left:16px}}
+@media(max-width:479px){
+ #types{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #types button{text-align:center;white-space:normal;text-wrap:balance;word-break:keep-all;padding-inline:4px;font-size:14px;line-height:1.4}
+ dialog{padding:24px 16px}
+ dialog h2{margin-bottom:16px}
+ dialog h3{margin-top:12px}
+}

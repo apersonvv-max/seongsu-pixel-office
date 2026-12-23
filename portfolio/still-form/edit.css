@@ -1,0 +1,57 @@
+:root{--bg-paper:#f7f7ef;--ink:#193526;--muted:#3f5549;--gutter:clamp(24px,6vw,96px)}
+body{letter-spacing:0}
+h1,h2,.section-heading,.class-option__title{letter-spacing:-.02em;line-height:1.4;text-wrap:balance}
+h1 em{font:inherit}
+#top{height:72px;margin-inline:var(--gutter)}
+.bookLink{border-bottom:1px solid;margin-block:12px;min-height:32px}
+.garden{display:grid;grid-template-areas:"view" "title" "info";grid-template-columns:100%;position:relative;padding-bottom:clamp(96px,10vw,160px)}
+.garden figure{clip-path:inset(0 calc(var(--edge,0px) * .35));margin:0;padding:0}
+.name{grid-area:view;color:#fffff5;align-self:start;z-index:1;pointer-events:none;margin:32px var(--gutter);font-size:14.8cqw;letter-spacing:-.048em}
+#light{height:clamp(280px,43svh,620px)}
+#light img{object-position:center 56%}
+#light:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#05170bcc,transparent 57%,#10261420)}
+.garden h1{margin:36px var(--gutter) 0;line-height:1.38;letter-spacing:-.025em;font-size:clamp(30px,8.4vw,46px)}
+.story{display:block;margin:16px var(--gutter) 0}
+.story p{line-height:1.75;font-size:1rem}
+.fees{display:flex;gap:24px;align-items:start;margin:28px 0 24px;border-top:var(--rule);font-variant-numeric:tabular-nums}
+.fees button{display:grid;text-align:left;flex:1;min-height:72px;gap:4px;padding:16px 0 0;color:#405548;position:relative;font-size:14px}
+.fees button b{font:400 1.25rem/1.25 var(--font-serif);margin:0}
+.fees button[aria-pressed=true]{color:var(--ink)}
+.fees button:before{content:'';position:absolute;top:-1px;left:0;right:0;height:2px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.fees button[aria-pressed=true]:before{transform:scaleX(1)}
+.fees button[aria-pressed=true]:after{content:'';position:absolute;top:20px;right:5px;width:6px;height:11px;border:solid;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.choose{width:100%;min-height:56px}
+.visit{padding-top:32px}
+#breathe:before,#breathe:after{display:none}
+#breathe{width:124px;height:124px;border-radius:50%;border:1px solid #ffffffaa}
+#breathe svg{position:absolute;inset:-50%;width:200%;height:200%;overflow:visible;pointer-events:none;transform:scale(.78);transition:transform 5s ease-in-out}
+#breathe.in svg{transform:scale(1.28) rotate(60deg);transition-duration:4s}
+.pause{height:clamp(510px,78svh,900px);gap:0;position:relative;padding:0}
+.pause h2{position:absolute;top:14%;font-size:clamp(1.75rem,3.2vw,3.75rem)}
+.pause .count{font-size:1rem;position:absolute;bottom:13%;font-variant-numeric:tabular-nums}
+#first-class{padding-block:clamp(92px,13svh,160px)}
+.class-option,.trial-planner,.booking-summary,.time-option{border-radius:0;box-shadow:none}
+.trial-planner{padding-inline:0}
+.class-option__desc,.planner-label,.summary-row{letter-spacing:0;word-break:keep-all}
+@media(min-width:700px){
+ .garden{grid-template-columns:52% 48%;grid-template-areas:"view title" "view info";grid-template-rows:auto 1fr}
+ .garden figure{margin:0;padding:0;align-self:stretch}
+ #light{height:100%;min-height:min(75svh,750px)}
+ #light img{position:absolute;inset:0}
+ .name{font-size:7.5cqw;margin:9% 8%}
+ .garden h1{margin:clamp(56px,9svh,160px) 0 0 5vw;justify-self:start;font-size:clamp(32px,3.6vw,60px)}
+ .story{margin:28px 5vw 64px;max-width:480px}
+ .story p{font-size:clamp(16px,1.2vw,20px)}
+ .fees{margin-block:clamp(36px,7vh,108px) 32px}
+ .fees button b{font-size:clamp(20px,1.7vw,32px)}
+}
+@media(max-height:720px) and (max-width:699px){#light{height:36svh;min-height:210px}#top{height:60px}.garden h1{margin-top:24px}.fees{margin-block:16px}}
+@media(max-width:359px){.story p{font-size:.94rem}.story br{display:none}.story p{letter-spacing:0}.signature{font-size:1rem}#top{gap:8px}.fees{gap:16px}}
+@media(prefers-reduced-motion:reduce){#breathe.in svg{transform:none}}
+
+@font-face{font-family:FinalKR;src:url(../hub.woff2);font-display:swap}
+@font-face{font-family:FinalKR;src:url(../hub-b.woff2);font-weight:700;font-display:swap}
+.previewMode,.previewMode *{scrollbar-width:none!important}
+.previewMode *::-webkit-scrollbar{display:none}
+.previewMode *{animation-duration:0s!important;transition:none!important}
+.fees button,.choose,.count{font-family:FinalKR,sans-serif}

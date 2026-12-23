@@ -1,0 +1,82 @@
+.versions{flex-wrap:wrap}
+:is([data-variant=b2],[data-variant=d],[data-variant=e],[data-variant=f]) .hero{width:100%;display:grid;grid-template-columns:47% 53%;padding:0;margin:0}
+:is([data-variant=b2],[data-variant=d],[data-variant=e],[data-variant=f]) .lead{padding:54px 18px 54px max(6vw,(100vw - 1264px)/2)}
+:is([data-variant=b2],[data-variant=d],[data-variant=e],[data-variant=f]) .lead h1{font-size:clamp(2.3rem,4.22vw,3.83rem)}
+.fresh{height:clamp(545px,46vw,708px)}
+.fresh>img{object-position:55% 48%}
+.fresh :is(.note,.spark){display:none}
+:is([data-variant=b2],[data-variant=d],[data-variant=e],[data-variant=f]) .b-extra{display:block;margin-top:22px;font-size:1rem;color:var(--muted)}
+.duration{background:var(--pale);min-height:100%;display:grid;place-items:center;padding-block:42px}
+[data-variant=d] .duration{background:#fff}
+.dial{width:min(74%,358px);aspect-ratio:1;border-radius:50%;background:conic-gradient(#bdd0ff 0 14.28%,var(--blue) 14.28% 71.43%,var(--yellow) 71.43% 100%);display:grid;place-items:center;transform:rotate(-8deg)}
+.dial div{width:66%;aspect-ratio:1;border-radius:50%;background:white;display:grid;place-content:center;text-align:center;gap:5px;font-weight:700;transform:rotate(8deg);font-size:1.06rem}
+[data-variant=d] .dial div{background:var(--pale)}
+.dial b{display:block;font-size:clamp(2.35rem,4vw,3.6rem);letter-spacing:-.065em;line-height:1.05;color:var(--blue)}
+[data-variant=d] .fresh{height:auto;min-height:clamp(575px,44vw,660px);background:var(--blue);align-self:stretch;display:grid;align-items:center}
+#try{width:min(78%,565px);margin:auto;color:#fff;display:flex;flex-direction:column;justify-content:center;padding:44px 0}
+.trialtop,.trialtop span,.nextrow,.answers button{display:flex;align-items:center;gap:12px}
+.trialtop,.nextrow{justify-content:space-between}
+.trialtop{border-bottom:1px solid #ffffff5e;padding-bottom:17px;font-size:1.02rem;font-weight:600}
+.trialtop svg{color:var(--yellow)}
+.question{padding:36px 0}
+.question h2{font:normal clamp(2rem,3.5vw,3.35rem)/1.16 Logotype,sans-serif;letter-spacing:-.055em;word-break:normal}
+.question p{margin-top:9px;font-size:1.14rem}
+.answers p,.answer p{line-height:1.65;font-size:1rem;color:#f1f5ff}
+.answers button{width:100%;margin-top:10px;padding:14px 18px;background:#fff;color:var(--ink);text-align:left;min-height:58px;font:normal 1.13rem/1.4 Logotype,sans-serif;border-radius:4px;letter-spacing:-.025em}
+.answers button span{color:var(--blue);font-size:.92rem;border-right:1px solid #cad1e0;padding-right:13px}
+.answers button:hover,.nextrow button:last-child{background:var(--yellow);color:var(--ink)}
+.answer .said{font-size:1.04rem;opacity:.89;text-decoration:underline;text-underline-offset:5px}
+.answer h3{color:var(--yellow);margin:13px 0 7px;font-size:1.56rem;line-height:1.35}
+#try :focus-visible{outline-color:var(--yellow)}
+#try :is(h2,h3):focus{outline:none}
+.nextrow{margin-top:19px}.nextrow button{min-height:46px;font-weight:700}.nextrow button:first-child{text-decoration:underline;text-underline-offset:4px}
+.nextrow button:last-child{padding:0 20px;border-radius:4px}
+[data-variant=d] .lesson{background:var(--pale);width:100%;padding-inline:max(6vw,(100vw - 1264px)/2)}
+[data-variant=d] .levels{border:none}
+@media(min-width:741px) and (max-width:1050px){
+ :is([data-variant=b2],[data-variant=d],[data-variant=e],[data-variant=f]) .lead{padding-inline:4vw 8px}
+ :is([data-variant=b2],[data-variant=d],[data-variant=e],[data-variant=f]) .actions{gap:14px}
+ :is([data-variant=b2],[data-variant=d],[data-variant=e],[data-variant=f]) .timetable svg{display:none}
+ #try{width:86%}
+}
+@media(max-width:740px){
+ :is([data-variant=b2],[data-variant=d],[data-variant=e],[data-variant=f]) .hero{display:flex;align-items:stretch}
+ :is([data-variant=b2],[data-variant=d],[data-variant=e],[data-variant=f]) .lead{padding:29px 20px 35px}
+ :is([data-variant=b2],[data-variant=d],[data-variant=e],[data-variant=f]) .lead h1{font-size:clamp(1.88rem,9.64vw,3rem)}
+ :is([data-variant=b2],[data-variant=d],[data-variant=e],[data-variant=f]) .b-extra{display:none}
+ .fresh{order:-1;aspect-ratio:1.46;height:auto}
+ [data-variant=b2] .fresh img{object-position:56% 40%}
+ [data-variant=d] .fresh{min-height:0;aspect-ratio:auto}
+ #try{width:100%;padding:24px 20px 28px}
+ .trialtop{padding-bottom:13px;font-size:.97rem}
+ .question{padding:24px 0 20px}
+ .question h2{font-size:clamp(1.66rem,8vw,2.45rem)}
+ .question p{margin-top:6px;font-size:1rem}
+ .answers p{font-size:.94rem}
+ .answers button{padding:12px 14px;min-height:50px;font-size:1.02rem}
+ .duration{padding-block:30px}.dial{width:min(67%,260px)}
+ [data-variant=d] .lesson{padding-inline:20px}
+}
+[data-variant=e]{--blue:#1037c5;--yellow:#ffea06}
+[data-variant=e] .scene{background:var(--blue);align-self:stretch;height:auto;min-height:clamp(545px,46vw,708px)}
+[data-variant=e] .scene>img{position:absolute;inset:0;object-fit:contain;object-position:center}
+[data-variant=f] .scene{align-self:stretch;min-height:clamp(545px,46vw,708px);height:auto;background:radial-gradient(#b6c9fd .85px,transparent 1px) 0 0/17px 17px,#e9f1ff}
+.speech{position:absolute;inset:0;width:100%;height:100%;padding:16px 3% 55px;display:block;overflow:hidden;outline-offset:-5px}
+.speech>svg{width:100%;height:100%;overflow:visible}
+.speech text{font:normal 76px Logotype,Arial,sans-serif;letter-spacing:-.064em}
+.speech .turn{transition:transform .35s ease-out}
+.speech .cycle{display:flex;gap:9px;align-items:center;position:absolute;right:6%;bottom:5%;color:#1236ac;font-size:1rem;font-weight:700}
+.speech .cycle svg{transition:transform .35s}
+.speech:hover .cycle svg{transform:rotate(55deg)}
+.speech:active .cycle svg{transform:rotate(120deg)}
+.speech .cycle i{font:normal .88rem Logotype,sans-serif;margin-right:6px}
+.narration{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+@media(max-width:740px){
+ [data-variant=e] .scene,[data-variant=f] .scene{min-height:0;aspect-ratio:auto;height:min(92vw,408px)}
+ [data-variant=f] .scene{height:min(88vw,410px)}
+ .speech{padding:6px 1% 39px}
+ .speech .cycle{font-size:.89rem;bottom:4%;gap:6px}
+ .speech .cycle svg{width:18px}
+ .versions{gap:6px}.versions span{flex-basis:100%}
+}
+@media(prefers-reduced-motion:reduce){.speech .turn,.speech .cycle svg{transition:none;transform:none!important}}

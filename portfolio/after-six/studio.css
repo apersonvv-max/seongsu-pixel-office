@@ -1,0 +1,148 @@
+@font-face{font-family:StudioPen;src:url(studio-pen.woff);font-display:swap}
+@font-face{font-family:StudioBold;src:url(studio-bold.woff);font-display:swap}
+[data-variant=g]{--blue:#103acc;--yellow:#ffec29;--ink:#101d41;--pale:#eff3ff;--cream:#fffdf3}
+[data-variant=g] .hero{width:100%;background:var(--blue);color:white;grid-template-columns:48% 52%;padding:clamp(36px,3vw,60px) max(6%,(100% - var(--wide))/2);margin-bottom:0;position:relative}
+[data-variant=g] .hero:before,.clockG:before{content:'';position:absolute;pointer-events:none;inset:0;opacity:.072;background:url("grain.svg") repeat}
+[data-variant=g] .hero :focus-visible,.clockG :focus-visible{outline-color:var(--yellow)}
+[data-variant=g] .lead{padding:22px 0}
+[data-variant=g] h1{font-size:clamp(2.25rem,4.71vw,4.28rem);letter-spacing:-.07em;line-height:1.26}
+[data-variant=g] h1 span{color:white;position:relative;isolation:isolate;white-space:nowrap}
+[data-variant=g] h1 svg{bottom:-.06em;height:.26em}
+[data-variant=g] .intro{color:white;line-height:1.58;font-size:clamp(1rem,1.48vw,1.4rem);margin:1.5em 0 1em}
+[data-variant=g] .fee span:after{background:#becfff}
+[data-variant=g] .hero .btn,[data-variant=g] .end .btn{background:var(--yellow);color:#0a267f}
+[data-variant=g] .hero .btn:hover,[data-variant=g] .end .btn:hover{background:#fff}
+[data-variant=g] .btn{border-radius:8px}
+[data-variant=g] .hero .btn{min-height:60px;padding:0 35px;font-size:1.15rem}
+[data-variant=g] .timetable{color:white;text-decoration:underline;text-underline-offset:6px;text-decoration-color:#aebeff}
+[data-variant=g] .timetable:hover{color:var(--yellow)}
+[data-variant=g] .scene{height:auto;aspect-ratio:auto}
+.poster{width:100%;display:flex;flex-direction:column;align-items:center;position:relative;isolation:isolate;color:white}
+.print{width:100%;height:auto;overflow:visible}
+.print .askG,.print .answerG{transform-box:fill-box;transform-origin:center;transition:translate .35s ease;}
+.sayG text{font:normal 106px StudioBold,Impact,sans-serif;letter-spacing:normal}
+.handG text{font:normal 119px StudioPen,cursive;letter-spacing:normal}
+.paging{display:flex;align-items:center;gap:9px;min-height:44px;font-weight:600;font-size:1rem;margin-top:1px}
+.progressG{display:flex;gap:5px;margin-right:5px}
+.progressG i{display:block;width:7px;height:7px;border-radius:5px;background:#9bb2ff;transition:width .25s}
+.progressG i.now{width:23px;background:var(--yellow)}
+.paging svg{transition:transform .3s}
+.poster:hover .paging svg{transform:rotate(60deg)}
+[data-variant=g] #class{background:white}
+[data-variant=g] .example{padding-block:clamp(80px,7vw,112px)}
+[data-variant=g] .example h2{font-size:clamp(2.33rem,4vw,3.75rem);line-height:1.24}
+[data-variant=g] .example h2 span{color:var(--blue)}
+[data-variant=g] .choices{gap:9%}
+[data-variant=g] .choices button{font-size:1.14rem}
+.scriptG>div{padding-left:48px;position:relative;margin:24px 0}
+.scriptG>div:before{position:absolute;left:0;top:1px;display:grid;place-items:center;content:"A";font:normal 1.15rem Logotype;background:var(--blue);color:white;border-radius:50% 50% 50% 8%;width:34px;height:34px;transform:rotate(-6deg)}
+.scriptG>div+div:before{content:"B";background:var(--yellow);color:var(--ink);border-radius:50% 50% 8% 50%;transform:rotate(6deg)}
+.scriptG b,.solutionG p:first-child{font:normal clamp(1.48rem,2.36vw,2.18rem)/1.3 Logotype,sans-serif;letter-spacing:-.025em;word-break:normal}
+.scriptG small{font-size:1.05rem;color:var(--muted);display:block;margin-top:4px}
+.optionsG{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.optionsG button{padding:14px 18px;border:1.5px solid #b4c4f2;color:var(--blue);border-radius:7px;font-weight:600;line-height:1.45}
+.optionsG button:hover{border-color:var(--blue)}
+.optionsG button[aria-pressed=true]{background:var(--blue);color:white}
+.solutionG:not(:empty){border-left:4px solid var(--blue);padding:0 0 0 19px;margin-top:27px}
+.solutionG p:first-child{font-size:clamp(1.32rem,1.9vw,1.7rem);color:var(--ink);margin-bottom:10px}
+.solutionG p:last-child{font-size:1.02rem;line-height:1.64}
+.solutionG mark{color:inherit;background:linear-gradient(transparent 58%,#ffed58 58%)}
+[data-variant=g] .lesson{width:100%;background:var(--pale);padding-inline:max(6%,(100% - var(--wide))/2);grid-template-columns:42% 51%;gap:7%}
+.clockG{position:relative;background:var(--blue);overflow:hidden}
+.clockG svg{position:relative;width:100%;max-height:455px}
+[data-variant=g] .lesson h2{font-size:clamp(2rem,3.03vw,2.76rem)}
+[data-variant=g] .levels{border:0}
+[data-variant=g] .versions{gap:6px}
+[data-variant=g] .versions a{width:36px;height:38px}
+[data-variant=g] .versions a:hover{border-color:var(--blue)}
+@media(min-width:741px) and (max-width:1080px){
+ [data-variant=g] .hero,[data-variant=g] .lesson{padding-inline:4.5%}
+ [data-variant=g] .hero .btn{font-size:1rem;padding-inline:18px;min-height:52px}
+ [data-variant=g] .actions{gap:17px}
+ [data-variant=g] .intro{max-width:100%}
+ .optionsG button{padding:12px;}
+}
+@media(max-width:740px){
+ [data-variant=g] .hero{padding:18px 20px 36px}
+ [data-variant=g] .scene{order:-1}
+ .print{width:auto;max-width:100%;height:min(66vw,32svh,305px)}
+ .poster .paging{font-size:.9rem;margin-top:-4px}
+ [data-variant=g] .lead{padding:10px 0 0;max-width:420px;margin:auto;width:100%}
+ [data-variant=g] h1{font-size:clamp(1.8rem,9.66vw,2.8rem)}
+ [data-variant=g] .intro{margin:1.1em 0 .8em}
+ [data-variant=g] .actions{max-width:none;gap:22px}
+ [data-variant=g] .hero .btn{min-height:52px;padding:0 6px;font-size:1.04rem}
+ [data-variant=g] .example{padding-block:48px}
+ [data-variant=g] .example h2,[data-variant=g] .lesson h2{font-size:clamp(1.8rem,7.6vw,2.35rem)}
+ [data-variant=g] .example h2 br{display:none}
+ [data-variant=g] .example h2 span:before{content:' '}
+ [data-variant=g] .choices{justify-content:space-between;gap:0}
+ [data-variant=g] .choices button{font-size:1rem}
+ .optionsG{display:grid;grid-template-columns:1fr;gap:8px;margin-top:20px}
+ .optionsG button{padding:13px 15px;text-align:left}
+ .scriptG>div{margin:18px 0;padding-left:43px}
+ .scriptG>div:before{width:30px;height:30px;font-size:1rem}
+ .scriptG small{font-size:1rem}
+ [data-variant=g] .lesson{padding-inline:20px;gap:26px}
+ [data-variant=g] .lesson>div{width:100%}
+ .clockG svg{max-height:285px}
+ [data-variant=g] .versions a{width:calc((100% - 48px)/9);min-width:23px;max-width:43px}
+ [data-variant=g] .versions{width:100%}
+}
+@media(max-width:359px){
+ [data-variant=g] .actions{gap:12px}
+ [data-variant=g] .hero .btn{font-size:.94rem}
+ [data-variant=g] .intro{font-size:.97rem}
+ [data-variant=g] .example h2 br{display:block}
+}
+@font-face{font-family:BlackHan;src:url(black-han.woff2) format("woff2"),url(black-han.woff) format("woff");font-display:swap}
+@font-face{font-family:DoHyeon;src:url(do-hyeon.woff2) format("woff2"),url(do-hyeon.woff) format("woff");font-display:swap}
+@font-face{font-family:Gowun;src:url(gowun-dodum.woff2) format("woff2"),url(gowun-dodum.woff) format("woff");font-display:swap}
+@font-face{font-family:A1;src:url(gothic-medium.woff2) format("woff2"),url(gothic-medium.woff) format("woff");font-weight:100 599;font-display:swap}
+@font-face{font-family:A1;src:url(gothic-bold.woff2) format("woff2"),url(gothic-bold.woff) format("woff");font-weight:600 1000;font-display:swap}
+[data-variant=g]{--display:BlackHan;--copy:A1;font-family:A1,Six,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.012em}
+[data-type=soft]{--display:DoHyeon;--copy:Gowun}
+[data-variant=g] main :is(h1,h2):not(.sixMore *){font-family:var(--display),A1,Six,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-weight:400;letter-spacing:-.036em;line-height:1.19;-webkit-text-stroke:0}
+[data-variant=g] main h1{font-size:clamp(2.34rem,4.95vw,4.55rem);line-height:1.18}
+[data-variant=g] h1 svg{bottom:-.038em;height:.22em}
+[data-variant=g] .intro,[data-variant=g] .pad h2+p,[data-variant=g] .pad details p,[data-variant=g] .solutionG p:last-child,[data-variant=g] dd,[data-variant=g] .scriptG small{font-family:var(--copy),A1,Six,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:normal}
+[data-variant=g] dd b{font-family:A1,Six,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+[data-variant=g] .btn,[data-variant=g] .fee,[data-variant=g] nav a{letter-spacing:-.015em}
+[data-type=soft] main :is(h1,h2):not(.sixMore *){letter-spacing:-.01em}
+[data-type=soft] main h1{font-size:clamp(2.4rem,5.08vw,4.62rem)}
+[data-type=soft] .intro{font-size:clamp(1.125rem,1.62vw,1.4375rem)}
+[data-type=soft] h1 svg{bottom:-.09em;height:.17em}
+@media(max-width:740px){
+ [data-variant=g] main h1{font-size:clamp(2.08rem,10.8vw,3.25rem)}
+ [data-type=soft] main h1{font-size:clamp(2.14rem,11vw,3.32rem)}
+ [data-variant=g] .lead{padding-top:16px}
+ [data-variant=g] main .example h2{font-size:clamp(1.7rem,7.45vw,2.4rem)}
+ [data-variant=g] .hero .intro{font-size:1.125rem}
+ [data-variant=g] .fee{font-size:clamp(.94rem,4.1vw,1.08rem)}
+}
+@media(max-width:359px){
+ [data-variant=g] .hero .intro{font-size:1rem}
+ [data-variant=g] .hero .fee{font-size:.9rem}
+}
+
+[data-variant=g] .logo{-webkit-text-stroke:0;letter-spacing:-.04em}
+[data-variant=g] .logo .eng{letter-spacing:-.024em}
+[data-variant=g] .hero,[data-variant=g] .clockG{isolation:isolate}
+[data-variant=g] .hero:before,.clockG:before{z-index:-1}
+[data-variant=g] .print text,.clockG text{text-rendering:geometricPrecision}
+[data-variant=g] :is(.intro,.scriptG small,.solutionG p,dd,details p,.example p){font-weight:400}
+[data-type=soft] .pad :is(.solutionG p:last-child,dd,details p,.scriptG small){font-size:1.125rem}
+[data-variant=g] :is(.intro,.fee,.levelBtns,.btn,.choices,nav,h1,h2,.logo){font-synthesis:none}
+@media(min-width:741px) and (max-width:820px){[data-type=soft] .hero .intro{font-size:1.0625rem}}
+@media(max-width:374px){[data-type=soft] .hero .intro{font-size:1rem}}
+
+[data-variant=g] body{font-synthesis:none;text-rendering:auto;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+[data-variant=g] .lead h1{word-break:keep-all}
+[data-type=soft] .lead h1{line-height:1.23;letter-spacing:normal}
+[data-type=soft] .lead .intro{line-height:1.65}
+[data-variant=g] .scriptG b,[data-variant=g] .solutionG p:first-child{letter-spacing:-.012em}
+[data-variant=g] .logo{font-kerning:normal}
+[data-variant=g] .paging{font-size:1rem}
+[data-variant=g] .lead .fee{flex-wrap:wrap;row-gap:4px}
+[data-variant=g] .timetable{flex-shrink:0}
+@media(max-width:374px){[data-variant=g] .lead .actions .btn{font-size:1rem}}
